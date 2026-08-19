@@ -1,35 +1,53 @@
-# Freight Mode Recommender
+# Freight Mode Analysis: What 6 Million Shipments Say About Value and Mode
 
-Tell it about a shipment, and it shows how the U.S. freight market actually moves freight like yours. It is built on real shipment records from the 2017 Commodity Flow Survey, so the recommendation reflects what shippers really do, not a rule of thumb.
+**Finding.** Across 5,978,523 U.S. freight shipments, an air shipment carries roughly 181% more dollar value than an otherwise identical truck shipment, weight drives value far more than distance (a 1% weight increase raises value 0.55%, versus 0.20% for distance), and rail is the only mode that hauls less value than truck (about 6% less). The model explains 61% of the variation in shipment value.
 
-No install, no account, no backend. One HTML file that runs in any browser.
+**Live tool.** [carlosm588.github.io/freight-mode-recommender](https://carlosm588.github.io/freight-mode-recommender/) turns the same data into a recommender. Enter a shipment's distance, weight, and product type, and it shows how the U.S. market actually moves freight like yours.
 
-## What it does
+## The question
 
-Enter the shipment distance, weight, and product type, then flag whether it is hazmat, an export, or temperature controlled. The tool returns:
+Given a shipment's characteristics, what value does it carry, and how does the transport mode change that value once weight, distance, and commodity are held equal? Value drives insurance, mode selection, and load priority, so a defensible answer beats a rule of thumb.
 
-- the recommended mode and a confidence level
-- a bar chart of the full mode mix for shipments like yours, across Truck, Rail, Air, Parcel, Intermodal, and Other
-- advisories layered on top for hazmat, export, and refrigerated freight
-- a stat strip with the underlying numbers
+## The data
 
-## How it works
+2017 Commodity Flow Survey (CFS) Public Use File, the joint U.S. Census Bureau and Bureau of Transportation Statistics survey of domestic freight. One 500 MB CSV. After dropping records with non-positive value, weight, or distance, 5,978,523 shipments remained. Each record carries value, weight, great-circle distance, mode, SCTG commodity code, and flags for hazmat, export, and temperature control.
 
-The recommendation is the survey-weighted mode mix for real shipments that fall in your distance, weight, and product bucket. The hazmat, export, and temperature notes are domain advisories added on top of that data.
+## The method
 
-## Data
+Multiple OLS regression on log(shipment value) with log weight, log distance, mode group (truck as baseline), top-10 commodity dummies, and the three flags. 20 predictors. Built in Python with pandas and statsmodels, validated with VIF for multicollinearity and residual and Q-Q diagnostics. Log coefficients are exponentiated to read as percentage differences in dollar value.
 
-- Based on the U.S. Census Bureau and Bureau of Transportation Statistics 2017 Commodity Flow Survey
-- Product types use the survey's SCTG commodity categories
+## Headline numbers
+
+| Result | Value |
+|---|---|
+| Shipments analyzed | 5,978,523 |
+| R-squared | 0.61 (Cohen's f-squared 1.54, a large effect) |
+| Weight elasticity | +0.55% value per +1% weight |
+| Distance elasticity | +0.20% value per +1% distance |
+| Air vs truck | +181% value |
+| Rail vs truck | -6% value |
+| Export flag | +127% value |
+| Temperature-controlled flag | +56% value |
+| Hazmat flag | -30% value |
+
+All predictors p < 0.001. Every figure above comes straight from `analysis/output/`.
+
+## What it changes
+
+A logistics team can flag mispriced or mis-routed loads, set insurance and handling tiers by expected value, and benchmark a carrier's freight mix against what the value profile predicts, instead of leaning on "air is for expensive stuff."
+
+## Repo contents
+
+| Path | What it is |
+|---|---|
+| `index.html` | The interactive recommender. Self-contained, survey data embedded, runs offline in any browser. |
+| `analysis/cfs_regression_analysis.py` | The full regression pipeline (load, clean, model, validate, plot). |
+| `analysis/output/` | Every number cited above. Coefficients, OLS summary, VIF, descriptive stats, and figures. |
 
 ## Run it
 
-Open `index.html` in any browser. That is the whole app.
+The tool. Open `index.html` in a browser, or use the live link above.
 
-## Note
+The analysis. Download the CFS 2017 PUF CSV from the Census Bureau, place it at `data/cfs_2017_puf.csv` (or set `CFS_DATA`), then run `python3 analysis/cfs_regression_analysis.py`. Requires pandas, statsmodels, numpy, matplotlib. Outputs land in `output/`.
 
-This is a prototype. It tells you how the market typically ships freight like yours, which is a strong starting point, not a guaranteed best choice for one specific load.
-
-## Tech
-
-Plain HTML, CSS, and vanilla JavaScript, with the survey data embedded in the page.
+Built by Carlos Martinez Jr. as a graduate business-analytics project at Park University. More at [carlosmartinezai.com](https://carlosmartinezai.com).

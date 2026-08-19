@@ -1,0 +1,44 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                 lvalue   R-squared:                       0.606
+Model:                            OLS   Adj. R-squared:                  0.606
+Method:                 Least Squares   F-statistic:                 4.600e+05
+Date:                Fri, 08 May 2026   Prob (F-statistic):               0.00
+Time:                        21:51:10   Log-Likelihood:            -1.1004e+07
+No. Observations:             5978523   AIC:                         2.201e+07
+Df Residuals:                 5978502   BIC:                         2.201e+07
+Df Model:                          20                                         
+Covariance Type:            nonrobust                                         
+===================================================================================================================
+                                                      coef    std err          t      P>|t|      [0.025      0.975]
+-------------------------------------------------------------------------------------------------------------------
+Intercept                                           2.4431      0.002   1076.503      0.000       2.439       2.448
+C(mode_group, Treatment('Truck'))[T.Rail]          -0.0627      0.010     -6.580      0.000      -0.081      -0.044
+C(mode_group, Treatment('Truck'))[T.Air]            1.0327      0.006    185.383      0.000       1.022       1.044
+C(mode_group, Treatment('Truck'))[T.Parcel]         0.0585      0.002     29.170      0.000       0.055       0.062
+C(mode_group, Treatment('Truck'))[T.Intermodal]     0.1809      0.008     22.362      0.000       0.165       0.197
+C(mode_group, Treatment('Truck'))[T.Other]          0.2938      0.006     46.709      0.000       0.281       0.306
+C(sctg_top10, Treatment('Other'))[T.07]            -0.1040      0.003    -32.470      0.000      -0.110      -0.098
+C(sctg_top10, Treatment('Other'))[T.24]             0.4810      0.003    170.027      0.000       0.475       0.487
+C(sctg_top10, Treatment('Other'))[T.30]             0.4152      0.003    136.996      0.000       0.409       0.421
+C(sctg_top10, Treatment('Other'))[T.32]             0.3826      0.003    114.707      0.000       0.376       0.389
+C(sctg_top10, Treatment('Other'))[T.33]             0.4661      0.003    149.776      0.000       0.460       0.472
+C(sctg_top10, Treatment('Other'))[T.34]             0.9628      0.003    344.913      0.000       0.957       0.968
+C(sctg_top10, Treatment('Other'))[T.35]             1.0443      0.003    384.958      0.000       1.039       1.050
+C(sctg_top10, Treatment('Other'))[T.36]             0.6362      0.003    213.574      0.000       0.630       0.642
+C(sctg_top10, Treatment('Other'))[T.40]             0.5768      0.003    206.406      0.000       0.571       0.582
+C(sctg_top10, Treatment('Other'))[T.43]             0.3540      0.003    132.871      0.000       0.349       0.359
+lwght                                               0.5477      0.000   2307.967      0.000       0.547       0.548
+ldist                                               0.2003      0.000    563.441      0.000       0.200       0.201
+hazmat                                             -0.3533      0.003   -136.178      0.000      -0.358      -0.348
+export                                              0.8215      0.004    208.366      0.000       0.814       0.829
+temp_cntl                                           0.4474      0.002    186.404      0.000       0.443       0.452
+==============================================================================
+Omnibus:                   145888.773   Durbin-Watson:                   2.000
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):           342812.102
+Skew:                           0.058   Prob(JB):                         0.00
+Kurtosis:                       4.167   Cond. No.                         119.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
